@@ -1,0 +1,128 @@
+<% layout("/layouts/boilerplate") %>
+
+<body class="bg-light py-5">
+  <div class="container mt-3">
+    <div class="row justify-content-center">
+      <div class="col-md-8 col-lg-6">
+
+        <div class="card shadow-lg border-0 rounded-4">
+          <img src="<%= data.image.url %>" class="card-img-top show-image" alt="Listing Image">
+
+
+          <div class="card-body">
+            <h4 class="card-title mb-3 text-center fw-bold text-primary">
+              <%= data.title %>
+            </h4>
+            <p>
+              <br>Owner:</br> <i><%=data.owner.username.toString()%></i>
+            </p>
+            <p class="card-text text-muted">
+              <%= data.description %>
+            </p>
+
+            <ul class="list-group list-group-flush mb-3">
+              <li class="list-group-item"><strong>Price:</strong> ₹<%= data.price %> / night</li>
+              <li class="list-group-item"><strong>Location:</strong> <%= data.location %></li>
+              <li class="list-group-item"><strong>Country:</strong> <%= data.country %></li>
+            </ul>
+
+            <% if(user) { %>
+            <div>
+              <div class="d-flex justify-content-between">
+              <a href="/listings/<%= data._id %>/edit" class="btn btn-outline-primary">
+                 Edit Listing
+              </a>
+
+              <form id="deleteListing" method="POST" action="/listings/<%= data._id %>?_method=DELETE" class="d-inline">
+                <button class="btn btn-danger">
+                  Delete
+                </button>
+              </form>
+            </div>
+            <% } %>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+<hr/>
+
+
+<% if (user) { %>
+  <div class="col-5 offset-1">
+    <h4>Leave a review</h4>
+    <form action="/listings/<%= data._id %>/review" method="POST" novalidate class="needs-validation">
+      <div>
+        <label for="rating" class="form-label">
+          <strong>Rating:</strong>
+          &nbsp;&nbsp;
+        </label>
+        <input type="range" class="form-range" min="1" max="5" id="rating" name="rating" label="form-control">
+        <br>
+      </div>
+
+      <div>
+        <label for="comment" class="form-label">
+          <strong>Comments</strong>
+        </label>
+        <br>
+        <textarea required name="comment" id="comment" cols="60" rows="5"></textarea>
+        <div class="invalid-feedback">Comment is required</div>
+      </div>
+
+      <br>
+      <button>Submit</button>
+    </form>
+  </div>
+<% } else { %>
+  <p>Login to add a review</p>
+<% } %>
+
+
+  <hr/>
+
+<div class="mt-4">
+  <h4 class="fw-bold">All Reviews</h4>
+
+  <% if (data.reviews.length === 0) { %>
+      <p class="text-muted">No reviews yet. Be the first to leave one!</p>
+  <% } else { %>
+
+    <% for (let review of data.reviews) { %>
+  <div class="card review-card mt-3">
+    <div class="card-body">
+      <h5 class="card-title">review by : <%=review.author.username.toString()%></h5>
+      <p class="card-text"><strong>Rating:</strong> <%= review.rating %> ⭐</p>
+      <p class="card-text"><%= review.comment %></p>
+
+      <form method="POST" action="/listings/<%=data._id%>/review/<%=review._id%>?_method=DELETE" class="mt-2">
+        <button class="btn btn-sm btn-danger">Delete</button>
+      </form>
+    </div>
+  </div>
+<% } %>
+
+
+  <% } %>
+</div>
+
+
+
+
+  </div>
+
+</div>
+
+</body>
+
+<script>
+  let form = document.querySelector("#deleteListing");
+  form.addEventListener("submit", (e) => {
+    const result = confirm("Are you sure you want to delete this listing?");
+    if (result === false) {
+      e.preventDefault();
+    }
+  });
+</script>

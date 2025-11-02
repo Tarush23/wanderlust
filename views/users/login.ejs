@@ -1,0 +1,30 @@
+<% layout("layouts/boilerplate") %>
+
+<h3>Login to wanderlust</h3>
+</br>
+<form action="/login" method="POST" class="row g-3 needs-validation" novalidate>
+
+  <div class="col-7">
+    <label class="form-label">Username</label>
+    <input name="username" type="text" id="username" class="form-control" required>
+    <div class="valid-feedback"> looks good </div>
+  </div>
+
+  <div class="col-6">
+    <label for="password" class="form-label">password</label>
+    <input name="password" type="text" id="password" class="form-control" required>
+  </div>
+</br>
+
+<div style="display: flex; align-items: center;">
+  <p style="margin: 0;">New user ?</p>
+  <a class="nav-link" href="/signup" style="margin-left: 5px;"><b>Sign up here</b></a>
+</div>
+
+  <div class="col-12">
+    <button class="btn btn-success" type="submit">Login</button>
+  </div>
+
+  </div>
+
+</form>

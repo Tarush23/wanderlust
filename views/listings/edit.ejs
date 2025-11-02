@@ -1,0 +1,48 @@
+<% layout("layouts/boilerplate") %>
+<body>
+    <h3>update details</h3>
+    <div class="row">
+    <div class="col-8">
+        <form method="POST" action="/listings/<%=listing._id%>?_method=PATCH" novalidate class="needs-validation" enctype="multipart/form-data">
+        <div>
+            <label for="title" class="form-label">Title</label>
+            <input required id="title" class="form-control" name="new_title" value="<%=listing.title%>">
+        </div>
+        <br/>
+        <div>
+            <label for="new_desc" class="form-label">Description</label>
+            <input required id="new_desc" name="new_desc" class="form-control" value="<%=listing.description%>" >
+        </div>
+        
+        <br/>
+        <div class="row">
+            <div class="col-md-4">
+            <label for="new_price" class="form-label">Price</label>
+            <input required type="number" id="new_price" class="form-control" name="new_price" value="<%=listing.price%>">
+        </div>
+        <div class="col-md-8">
+            <label for="new_country" class="form-label">Country</label>
+            <input required id="new_country" name="new_country" class="form-control" value="<%=listing.country%>">
+        </div>
+        </div>
+        <br/>
+        <div>
+            <label for="new_location" class="form-label">Location</label>
+            <input required id="new_location" name="new_location" class="form-control" value="<%=listing.location%>">
+        </div>
+        <br/>
+        <div>
+            <img src="<%= originalImageUrl %>" alt="image" class="img-thumbnail" style="max-width: 300px; height: auto; border-radius: 10px;">
+        </div>
+        <br/>
+        <div>
+            <label for="new_image" class="form-label">Upload new Image</label>
+            <input id="new_image" type="file" name="new_image" class="form-control">
+        </div>
+        <br/>
+        <button class="btn btn-primary">update</button>
+    </form>
+    </div>
+    </div>
+  
+</body>

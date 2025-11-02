@@ -1,0 +1,74 @@
+<% layout("layouts/boilerplate") %>
+
+<body>
+    <div class="newListing-form">
+    <div class="row">
+        <div class="col-8 offset-2">
+        <h3>Create new listing</h3>
+    <form method="POST" action="/listings" novalidate class="needs-validation" enctype="multipart/form-data">
+        <div>
+            <label for="title" class="form-label">Title</label>
+            <input id="title" name="title" placeholder="Enter the title" class="form-control" required>
+
+            <div class="invalid-feedback">enter a valid title</div>
+        </div>
+        <br/>
+
+        <div>
+            <label for="desc" class="form-label">Description</label>
+            <input id="desc" name="description" placeholder="Enter the description of the place" class="form-control" required>
+            <div class="invalid-feedback">enter a short description</div>
+        </div>
+        <br/>
+
+        <div class="row">
+            <div class="col-md-4">
+                <label for="price" class="form-label">Price</label>
+                <input id="price" name="price" placeholder="Enter price" class="form-control" required>
+                <div class="invalid-feedback">enter a valid price</div>
+            </div>
+            <div class="col-md-8">
+                <label for="country" class="form-label">Country</label>
+                <input id="country" name="country" placeholder="Enter country" class="form-control" required>
+                <div class="invalid-feedback">enter a valid country</div>
+            </div>
+        </div>
+        <br/>
+        <div class="row">
+  <div class="col-md-12">
+    <label for="category" class="form-label">Category</label>
+    <select id="category" name="category" class="form-select" required>
+      <option value="">Select a category</option>
+      <option value="Trending">Trending</option>
+      <option value="Rooms">Rooms</option>
+      <option value="Iconic cities">Iconic Cities</option>
+      <option value="Castles">Castles</option>
+      <option value="Amazing pools">Amazing Pools</option>
+      <option value="Farms">Farms</option>
+    </select>
+    <div class="invalid-feedback">Please select a category</div>
+  </div>
+</div>
+
+        <br/>
+
+        <div>
+            <label for="location" class="form-label">Location</label>
+            <input id="location" name="location" placeholder="Enter location" class="form-control" required>
+            <div class="invalid-feedback">enter a valid location</div>
+        </div>
+        <br/>
+
+        <div>
+            <label for="image" class="form-label">Upload listing Image</label>
+            <input id="image" type="file" name="image" class="form-control">
+        </div>
+        <br/>
+
+        <button class="btn btn-primary">Create</button>
+    </form>
+    </div>
+    </div>
+    </div>
+
+</body>
